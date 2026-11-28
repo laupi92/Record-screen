@@ -67,10 +67,11 @@ async function getFFmpeg(): Promise<FFmpeg> {
 
   ffmpegLoadingPromise = (async () => {
     const ffmpeg = new FFmpeg();
-    const base = window.location.origin;
+    const coreURL = new URL('ffmpeg/ffmpeg-core.js', window.location.href).href;
+    const wasmURL = new URL('ffmpeg/ffmpeg-core.wasm', window.location.href).href;
     await ffmpeg.load({
-      coreURL: `${base}/ffmpeg/ffmpeg-core.js`,
-      wasmURL: `${base}/ffmpeg/ffmpeg-core.wasm`,
+      coreURL,
+      wasmURL,
     });
     ffmpegInstance = ffmpeg;
     return ffmpeg;
